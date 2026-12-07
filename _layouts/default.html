@@ -14,7 +14,12 @@
     rel="stylesheet" />
   <link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/img/favicon.png' | relative_url }}" />
   <link rel="apple-touch-icon" href="{{ '/assets/img/favicon.png' | relative_url }}" />
+  {% if page.path == "index.html" %}
+  <title>Junk Removal Tucson &amp; Vail AZ | Bearded Junk Removal</title>
+  {% seo title=false %}
+  {% else %}
   {% seo %}
+  {% endif %}
   {% include analytics.html %}
   <script type="application/ld+json">
     {
