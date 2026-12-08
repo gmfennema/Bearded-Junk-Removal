@@ -1,0 +1,24 @@
+---
+layout: default
+title: Blog
+description: "Junk removal tips and local stories from Timothy Reeves at Bearded Junk Removal in Vail and Tucson."
+---
+
+<section class="blog-index">
+  <div class="container">
+    <h1>Blog</h1>
+    {% if site.posts.size == 0 %}
+    <p class="blog-empty">No posts yet. Check back soon.</p>
+    {% else %}
+    <ul class="blog-list">
+      {% for post in site.posts %}
+      <li class="blog-list__item">
+        <a class="blog-list__title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        <time class="blog-list__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+        <p class="blog-list__excerpt">{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 140 | escape }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</section>

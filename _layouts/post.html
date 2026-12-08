@@ -1,0 +1,49 @@
+---
+layout: default
+---
+<article class="blog-post">
+  <div class="container">
+    <h1>{{ page.title | escape }}</h1>
+    <p class="blog-post__meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <span class="blog-post__byline">By Timothy Reeves</span>
+    </p>
+    {% if page.image %}
+    <img class="blog-post__hero" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" {% if page.image_width %}width="{{ page.image_width }}" {% endif %}{% if page.image_height %}height="{{ page.image_height }}" {% endif %}fetchpriority="high">
+    {% endif %}
+    <div class="blog-post__content">
+      {{ content }}
+    </div>
+    <p class="blog-post__back"><a href="{{ '/blog/' | relative_url }}">Back to the blog</a></p>
+  </div>
+</article>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.date | date_to_xmlschema | jsonify }},
+  "author": {
+    "@type": "Person",
+    "name": "Timothy Reeves"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Bearded Junk Removal",
+    "logo": {
+      "@type": "ImageObject",
+      "url": {{ site.logo | absolute_url | jsonify }}
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ page.url | absolute_url | jsonify }}
+  }{%- if page.description -%},
+  "description": {{ page.description | jsonify }}
+  {%- endif -%}
+  {%- if page.image -%},
+  "image": {{ page.image | absolute_url | jsonify }}
+  {%- endif %}
+}
+</script>
