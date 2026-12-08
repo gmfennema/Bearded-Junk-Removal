@@ -20,6 +20,15 @@ sass:
   style: compressed
 markdown: kramdown
 permalink: pretty
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /blog/:title/
+      seo:
+        type: BlogPosting
 exclude:
   - Gemfile
   - Gemfile.lock
