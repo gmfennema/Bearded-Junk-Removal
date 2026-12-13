@@ -242,14 +242,14 @@ blockquote {
   }
 
   &__link--trigger:hover::after,
-  &__item--mega:focus-within .primary-nav__link--trigger::after {
+  &__item--mega.is-open .primary-nav__link--trigger::after {
     transform: translateY(-30%) rotate(180deg);
   }
 }
 
 .mega-menu {
   position: absolute;
-  top: calc(100% + 0.65rem);
+  top: 100%;
   left: 50%;
   transform: translate(-50%, -12px);
   width: min(1000px, 94vw);
@@ -263,7 +263,13 @@ blockquote {
   gap: 1.15rem;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.15s ease 0.2s, transform 0.15s ease 0.2s, visibility 0s ease 0.35s, max-height 0.15s ease 0.2s;
+  transition:
+    opacity 0.15s ease 0.45s,
+    transform 0.15s ease 0.45s,
+    visibility 0s linear 0.6s,
+    max-height 0.2s ease 0.45s,
+    pointer-events 0s linear 0.45s;
+  transition-behavior: allow-discrete;
   z-index: 1000;
   visibility: hidden;
   max-height: 0;
@@ -271,14 +277,36 @@ blockquote {
 }
 
 .primary-nav__link--trigger:hover ~ .mega-menu,
-.primary-nav__item--mega:focus-within .mega-menu,
-.primary-nav__item--mega .mega-menu:hover {
+.primary-nav__item--mega .mega-menu:hover,
+.primary-nav__item--mega.is-open > .mega-menu {
   opacity: 1;
   transform: translate(-50%, 0);
   pointer-events: auto;
   visibility: visible;
-  max-height: 1000px;
-  transition: opacity 0.15s ease 0s, transform 0.15s ease 0s, visibility 0s ease 0s, max-height 0.15s ease 0s;
+  max-height: var(--mega-available, calc(100vh - 6.5rem));
+  overflow-x: hidden;
+  overflow-y: hidden;
+  transition:
+    opacity 0.15s ease 0s,
+    transform 0.15s ease 0s,
+    visibility 0s linear 0s,
+    max-height 0.2s ease 0s,
+    pointer-events 0s linear 0s;
+}
+
+.primary-nav__item--mega.is-suppressed .mega-menu {
+  opacity: 0;
+  transform: translate(-50%, -12px);
+  pointer-events: none;
+  visibility: hidden;
+  max-height: 0;
+  overflow: hidden;
+  transition:
+    opacity 0.15s ease 0s,
+    transform 0.15s ease 0s,
+    visibility 0s linear 0.15s,
+    max-height 0.15s ease 0s,
+    pointer-events 0s linear 0s;
 }
 
 .mega-menu__intro {
@@ -305,7 +333,14 @@ blockquote {
 .mega-menu__body {
   position: relative;
   display: flex;
+  align-items: flex-start;
   min-height: 260px;
+}
+
+.primary-nav__link--trigger:hover ~ .mega-menu .mega-menu__body,
+.primary-nav__item--mega .mega-menu:hover .mega-menu__body,
+.primary-nav__item--mega.is-open > .mega-menu .mega-menu__body {
+  min-height: #{"min(36rem, var(--mega-panel-max, calc(100vh - 13rem)))"};
 }
 
 .mega-menu__list {
@@ -363,7 +398,7 @@ blockquote {
   top: 0;
   left: 242px;
   width: calc(100% - 242px);
-  padding: 0.35rem 0.4rem 0.35rem 1.15rem;
+  padding: 0.35rem 0.4rem 0.75rem 1.15rem;
   background: transparent;
   opacity: 0;
   visibility: hidden;
@@ -373,6 +408,10 @@ blockquote {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  max-height: var(--mega-panel-max, calc(100vh - 13rem));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .mega-menu__option:first-child .mega-menu__panel {
