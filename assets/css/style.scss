@@ -926,6 +926,46 @@ blockquote {
   }
 }
 
+.services-grid--linked {
+  .services-column {
+    ul {
+      gap: 0.1rem;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.55rem 0.45rem;
+      margin-left: -0.45rem;
+      border-radius: 10px;
+      line-height: 1.25;
+    }
+
+    a:hover,
+    a:focus-visible {
+      background: $orange;
+      color: $ink;
+    }
+
+    a:focus-visible {
+      outline: 3px solid $ink;
+      outline-offset: 2px;
+    }
+  }
+
+  .haul-split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.15rem;
+  }
+
+  .haul-split__sep {
+    font-weight: 800;
+  }
+}
+
 .process-list {
   counter-reset: step;
   display: grid;
