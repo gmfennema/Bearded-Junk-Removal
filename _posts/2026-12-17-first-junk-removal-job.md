@@ -35,6 +35,13 @@ We carried it out, set it in the bed of the Sonoma and strapped it down.
 
 We also made our very first social media post and YouTube video that day.
 
+<figure class="blog-video">
+  <video class="blog-video__player" width="576" height="1024" controls playsinline preload="none" poster="{{ '/assets/video/first-job-1995-sonoma-poster.webp' | relative_url }}">
+    <source src="{{ '/assets/video/first-job-1995-sonoma.mp4' | relative_url }}" type="video/mp4">
+    <a href="{{ '/assets/video/first-job-1995-sonoma.mp4' | relative_url }}">Watch the first junk removal job video</a>
+  </video>
+</figure>
+
 ## Where the couch went
 
 That couch never saw the dump. A friend of ours needed a couch, so it went to them instead.
